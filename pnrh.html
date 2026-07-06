@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Railway PNR Status</title>
+
+    <style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+   background:#f4f7fb; 
+}
+
+
+#input{
+    width:95%;
+    margin-top: 30px;
+    margin:5px auto;
+    background:#fcfbfb;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    gap:20px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    border: .01px solid rgb(187, 183, 183);
+}
+
+
+#input h1{
+    color:#1565c0;
+    font-size:36px;
+}
+
+
+#input h2{
+    color:#666;
+    font-size:20px;
+    font-weight:normal;
+}
+
+
+#input div{
+    display:flex;
+    gap:12px;
+}
+
+
+#pnr{
+    width:320px;
+    padding:12px 15px;
+    border:1px solid #cfd8dc;
+    border-radius:8px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+}
+
+#pnr:focus{
+    border-color:#1565c0;
+    box-shadow:0 0 8px rgba(21,101,192,.2);
+}
+
+
+#btn{
+    padding:12px 22px;
+    border:none;
+    border-radius:8px;
+    background:#1565c0;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#btn:hover{
+    background:#0d47a1;
+}
+
+
+.footer{
+    color:#888;
+    font-size:14px;
+}
+
+
+@media(max-width:600px){
+
+    #input{
+        width:95%;
+        padding:25px;
+    }
+
+    #input div{
+        flex-direction:column;
+        width:100%;
+    }
+
+    #pnr{
+        width:100%;
+    }
+
+    #btn{
+        width:100%;
+    }
+
+}
+
+.train{
+    margin-top:5px;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+}
+
+.train div{
+    width:400px;
+    border:1px solid #d9e2ec;
+    background:#f8fbff;
+    color:#1f2937;
+    text-align:center;
+    padding:8px;
+    font-size:24px;
+    font-weight:bold;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.train div:hover{
+    background:#eef6ff;
+    box-shadow:0 5px 15px rgba(0,0,0,0.12);
+}
+
+#Train ,#user,#passanger1,#passanger{ 
+    width:95%;
+    margin:5px auto;
+    background:#ffffff;
+    padding:10px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-around;
+    text-align:center;
+    gap:20px;
+    border-radius:15px;
+    border:1px solid #d6e4f0;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    margin-top: 10px;
+    display: none;
+}
+
+
+#pass{ 
+    width:65%;
+    margin:5px auto;
+    background:#ffffff;
+    padding:10px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-around;
+    text-align:center;
+    gap:20px;
+    border-radius:15px;
+    border:1px solid #d6e4f0;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    margin-top: 10px;
+    display: none;
+}
+
+.Train{
+    margin-top:5px;
+    display:flex;
+    flex-wrap:wrap;     
+    gap:15px;
+    justify-content:space-between;
+}
+
+.Train div{
+    width:48%;           
+    border:1px solid #d9e2ec;
+    background:#f8fbff;
+    color:#1f2937;
+    text-align:center;
+    padding:15px;
+    font-size:22px;
+    font-weight:bold;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+.Train div:hover{
+    background:#eef6ff;
+    box-shadow:0 5px 15px rgba(0,0,0,0.12);
+}
+
+
+    </style>
+</head>
+<body>
+<div id="input">
+
+    <h1>🚆 Indian Railway</h1>
+
+    <h2>Check Your PNR Status Instantly</h2>
+
+    <div>
+        <input 
+    type="text"
+    id="pnr"
+    placeholder="Enter PNR No."
+    maxlength="10"
+    minlength="10"
+    pattern="[0-9]{10}"
+    inputmode="numeric"
+    oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+
+    <input type="button" value="Check" id="btn">
+    </div>
+
+    <div class="footer">
+        Indian Railway PNR Status Checker
+    </div>
+
+</div>
+
+<div id="Train">
+<div class="train"> 
+  <div>PNR Number </div>
+  <div>Train Name </div>
+  <div>Train Number </div>
+</div>
+<div class="train ">
+  <div id="PNR"></div>
+  <div id="Tname"></div>
+  <div id="Tno"></div>
+</div>
+</div>
+<br>
+
+<div id="user">
+<div class="train"> 
+  <div>Booking Date </div>
+  <div>Ticket Amount </div>
+  <div>quota </div>
+</div>
+<div class="train ">
+  <div id="BDate">May 18, 2026 8:22:05 AM</div>
+  <div id="amnt">2070</div>
+  <div id="quota">GN</div>
+</div>
+</div>
+
+<div id="passanger">
+<div class="train"> 
+  <div>Date Of Journey </div>
+  <div>Arrival Date </div>
+  <div>Journey Class </div>
+</div>
+<div class="train ">
+  <div id="JDate"></div>
+  <div id="ADate"></div>
+  <div id="Jclass"></div>
+</div>
+</div>
+
+<div id="passanger1">
+<div class="train"> 
+  <div>Source Station</div>
+  <div>Destination Station </div>
+  <div>Distance </div>
+</div>
+<div class="train ">
+  <div id="SStation">May 18, 2026 8:22:05 AM</div>
+  <div id="DStation">2070</div>
+  <div id="dist">GN</div>
+</div>
+</div>
+
+
+<div id="pass">
+<div class="Train" id="Pass"> 
+  <div>Booking Status Details </div>
+  <div>Current Status Details </div>
+</div>
+</div>
+
+
+
+<script src="pnrjs.js"></script>
+
+</body>
+</html>
